@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<!-- saved from url=(0077)file:///Users/theguynexttoyou/Downloads/ksa_senior_engineer_cost_model_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>KSA Senior Backend Engineer — All-In Cost Model</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a1f2e;
+    --panel-2: #232a3d;
+    --border: #2d3548;
+    --text: #e4e7ef;
+    --muted: #8b94a8;
+    --accent: #4ade80;
+    --accent-2: #60a5fa;
+    --warn: #fbbf24;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .panel h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .row:last-child { border-bottom: none; }
+  .row label { flex: 1; font-size: 13px; }
+  .row .hint { color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
+  .row input[type="number"] {
+    width: 110px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 8px;
+    border-radius: 5px;
+    text-align: right;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent-2); }
+  .row select {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 13px;
+  }
+  .summary {
+    background: linear-gradient(135deg, #1a2332 0%, #1a1f2e 100%);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+  }
+  @media (max-width: 800px) { .summary-grid { grid-template-columns: 1fr; } }
+  .stat {
+    background: var(--panel-2);
+    padding: 14px;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+  }
+  .stat .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .stat .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .breakdown { margin-top: 20px; }
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .breakdown-row.section {
+    background: var(--panel-2);
+    font-weight: 600;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+  }
+  .breakdown-row.total {
+    background: var(--panel-2);
+    font-weight: 600;
+    border-top: 2px solid var(--accent);
+    border-bottom: none;
+  }
+  .breakdown-row .amt { color: var(--text); font-variant-numeric: tabular-nums; }
+  .breakdown-row .pct { color: var(--muted); width: 50px; text-align: right; font-size: 11px; }
+  .notes {
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--panel-2);
+    border-radius: 8px;
+    border-left: 3px solid var(--warn);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .notes strong { color: var(--text); }
+  .currency-toggle {
+    display: inline-flex;
+    background: var(--panel-2);
+    border-radius: 6px;
+    padding: 2px;
+    margin-left: 12px;
+  }
+  .currency-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+  .currency-toggle button.active {
+    background: var(--accent-2);
+    color: var(--bg);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Senior Backend Engineer in KSA — All-In Annual Cost Model
+<span class="currency-toggle">
+  <button id="btn-sar" class="active">SAR</button>
+  <button id="btn-usd" class="">USD</button>
+</span>
+</h1>
+<p class="subtitle">Full-time hire on a 12-month contract, regional candidate (Egypt/Jordan/Lebanon/Pakistan/India), relocated to Riyadh. Tweak any field — totals update live.</p>
+
+<div class="grid">
+
+  <!-- COMPENSATION -->
+  <div class="panel">
+    <h2>Cash Compensation</h2>
+    <div class="row">
+      <label>Basic salary <span class="hint">SAR/month — EOSB calculated on this only</span></label>
+      <input type="number" id="basic" value="18000" step="500">
+    </div>
+    <div class="row">
+      <label>Housing allowance <span class="hint">~25–30% of basic is standard</span></label>
+      <input type="number" id="housing" value="6000" step="500">
+    </div>
+    <div class="row">
+      <label>Transport allowance <span class="hint">SAR/month, ~10% of basic typical</span></label>
+      <input type="number" id="transport" value="1800" step="100">
+    </div>
+    <div class="row">
+      <label>Annual bonus <span class="hint">% of annual base+allowances</span></label>
+      <input type="number" id="bonus_pct" value="10" step="1">
+    </div>
+  </div>
+
+  <!-- GOVERNMENT / VISA -->
+  <div class="panel">
+    <h2>Visa, Iqama &amp; Government Fees</h2>
+    <div class="row">
+      <label>Work permit / expat levy <span class="hint">SAR/month — SAR 700–800 typical</span></label>
+      <input type="number" id="levy" value="800" step="50">
+    </div>
+    <div class="row">
+      <label>Iqama issuance + medical + attestation <span class="hint">One-time setup</span></label>
+      <input type="number" id="iqama_setup" value="3000" step="500">
+    </div>
+    <div class="row">
+      <label>Dependents on Iqama <span class="hint">number of family members</span></label>
+      <input type="number" id="dependents" value="3" step="1" min="0">
+    </div>
+    <div class="row">
+      <label>Dependent levy <span class="hint">SAR/month per dependent (SAR 400 standard)</span></label>
+      <input type="number" id="dep_levy" value="400" step="50">
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="panel">
+    <h2>Benefits &amp; Insurance</h2>
+    <div class="row">
+      <label>Medical insurance (employee + family) <span class="hint">SAR/year, ~4–8k pp</span></label>
+      <input type="number" id="medical" value="18000" step="1000">
+    </div>
+    <div class="row">
+      <label># of children for schooling</label>
+      <input type="number" id="kids" value="2" step="1" min="0">
+    </div>
+    <div class="row">
+      <label>School fees per child <span class="hint">SAR/year — typical international 40–100k</span></label>
+      <input type="number" id="school_per_child" value="55000" step="5000">
+    </div>
+    <div class="row">
+      <label>Annual home flights <span class="hint">Total cost for family/yr, SAR</span></label>
+      <input type="number" id="flights" value="8000" step="500">
+    </div>
+    <div class="row">
+      <label>End-of-service benefit accrual <span class="hint">Annual cost — ~half month basic in yrs 1-5</span></label>
+      <input type="checkbox" id="eosb_toggle" checked="">
+    </div>
+  </div>
+
+  <!-- RELOCATION (ONE-TIME) -->
+  <div class="panel">
+    <h2>Relocation — Year 1 One-Time</h2>
+    <div class="row">
+      <label>Recruitment / agency fee <span class="hint">15–20% of annual base is typical</span></label>
+      <input type="number" id="recruit" value="40000" step="2500">
+    </div>
+    <div class="row">
+      <label>Flights for candidate + family <span class="hint">One-way relocation</span></label>
+      <input type="number" id="reloc_flights" value="6000" step="500">
+    </div>
+    <div class="row">
+      <label>Shipping / household goods</label>
+      <input type="number" id="shipping" value="15000" step="1000">
+    </div>
+    <div class="row">
+      <label>Settling-in allowance <span class="hint">~1 month basic is common</span></label>
+      <input type="number" id="settling" value="18000" step="1000">
+    </div>
+    <div class="row">
+      <label>Temp accommodation (first 30 days)</label>
+      <input type="number" id="temp_hotel" value="8000" step="500">
+    </div>
+    <div class="row">
+      <label>Visa stamping in home country</label>
+      <input type="number" id="visa_stamp" value="1500" step="100">
+    </div>
+  </div>
+
+</div>
+
+<!-- SUMMARY -->
+<div class="summary">
+  <h2 style="margin:0; font-size:16px; color:var(--accent);">Total Cost to Company — 1-Year Contract</h2>
+  <div class="summary-grid">
+    <div class="stat">
+      <div class="label">Total 12-month cost</div>
+      <div class="value" id="year1-total">SAR 944,500</div>
+      <div class="sub" id="year1-monthly">Single 12-month contract</div>
+    </div>
+    <div class="stat">
+      <div class="label">Effective monthly cost</div>
+      <div class="value" id="steady-total">SAR 78,708</div>
+      <div class="sub">All-in including one-time relo</div>
+    </div>
+    <div class="stat">
+      <div class="label">Equivalent day rate</div>
+      <div class="value" id="three-year">SAR 4,293/day</div>
+      <div class="sub">Based on ~220 working days</div>
+    </div>
+  </div>
+
+  <div class="breakdown" id="breakdown"><div class="breakdown-row section"><span>Cash compensation</span><span></span></div><div class="breakdown-row"><span>Basic salary (annual)</span><span><span class="pct">50.8%</span> <span class="amt">SAR 480,000</span></span></div><div class="breakdown-row"><span>Housing allowance (annual)</span><span><span class="pct">9.5%</span> <span class="amt">SAR 90,000</span></span></div><div class="breakdown-row"><span>Transport allowance (annual)</span><span><span class="pct">3.2%</span> <span class="amt">SAR 30,000</span></span></div><div class="breakdown-row"><span>Annual bonus</span><span><span class="pct">6.4%</span> <span class="amt">SAR 60,000</span></span></div><div class="breakdown-row section"><span>Government &amp; visa</span><span></span></div><div class="breakdown-row"><span>Work permit / expat levy</span><span><span class="pct">1.0%</span> <span class="amt">SAR 9,600</span></span></div><div class="breakdown-row"><span>Iqama setup</span><span><span class="pct">0.3%</span> <span class="amt">SAR 3,000</span></span></div><div class="breakdown-row"><span>Dependent levies</span><span><span class="pct">1.5%</span> <span class="amt">SAR 14,400</span></span></div><div class="breakdown-row section"><span>Benefits</span><span></span></div><div class="breakdown-row"><span>Medical insurance</span><span><span class="pct">1.9%</span> <span class="amt">SAR 18,000</span></span></div><div class="breakdown-row"><span>Schooling</span><span><span class="pct">11.6%</span> <span class="amt">SAR 110,000</span></span></div><div class="breakdown-row"><span>Annual home flights (in-year)</span><span><span class="pct">0.8%</span> <span class="amt">SAR 8,000</span></span></div><div class="breakdown-row"><span>EOSB payout at end of contract</span><span><span class="pct">2.1%</span> <span class="amt">SAR 20,000</span></span></div><div class="breakdown-row"><span>Repatriation flights (end of contract)</span><span><span class="pct">0.6%</span> <span class="amt">SAR 6,000</span></span></div><div class="breakdown-row section"><span>Relocation (one-time)</span><span></span></div><div class="breakdown-row"><span>Recruitment fee</span><span><span class="pct">4.2%</span> <span class="amt">SAR 40,000</span></span></div><div class="breakdown-row"><span>Inbound relocation flights</span><span><span class="pct">0.6%</span> <span class="amt">SAR 6,000</span></span></div><div class="breakdown-row"><span>Shipping</span><span><span class="pct">1.6%</span> <span class="amt">SAR 15,000</span></span></div><div class="breakdown-row"><span>Settling-in allowance</span><span><span class="pct">2.6%</span> <span class="amt">SAR 25,000</span></span></div><div class="breakdown-row"><span>Temp housing</span><span><span class="pct">0.8%</span> <span class="amt">SAR 8,000</span></span></div><div class="breakdown-row"><span>Visa stamping</span><span><span class="pct">0.2%</span> <span class="amt">SAR 1,500</span></span></div><div class="breakdown-row total"><span>12-Month Total</span><span class="amt">SAR 944,500</span></div></div>
+</div>
+
+<div class="notes">
+  <strong>Sources &amp; assumptions (Apr 2026 data):</strong>
+  Salary midpoint per Glassdoor/Levels.fyi/PayScale for KSA senior backend (SAR 17k–27k median). Regional candidates land at the lower-to-mid end vs Western hires.
+  Iqama setup ~SAR 3k, work permit levy SAR 700–800/month, dependent fee SAR 400/month per the Q1 2026 MHRSD framework.
+  EOSB on a 1-year contract = half-month basic salary (Saudi Labour Law, paid at termination).
+  International school fees in Riyadh range SAR 40k–100k+ per child.
+  <br><br>
+  <strong>Why a 1-year contract is expensive per month:</strong>
+  Relocation costs (recruitment, shipping, settling-in, inbound + return flights) are roughly SAR 90k regardless of contract length — over 12 months that's ~SAR 7.5k/month of amortized overhead that disappears if you renew. Schooling is also a sunk cost for the full academic year even if the engineer leaves mid-year.
+  <br><br>
+  <strong>Consider before committing to 1-year only:</strong>
+  <ul style="margin:6px 0 0 0; padding-left:20px;">
+    <li>Most strong regional senior engineers won't relocate for a 1-year contract — they'll demand a premium or pass</li>
+    <li>The Iqama process alone takes 60–90 days, leaving ~9 productive months</li>
+    <li>School enrollment usually requires a full-year commitment regardless</li>
+    <li>If the goal is short-term, a contractor (no relo, no schooling, no dependents) at SAR 4–6.5k/day is usually cheaper and faster</li>
+  </ul>
+</div>
+
+</div>
+
+<script>
+const FX = 3.75; // SAR per USD, ~fixed peg
+let displayUSD = false;
+
+const fmt = (sar) => {
+  const val = displayUSD ? sar / FX : sar;
+  const symbol = displayUSD ? "$" : "SAR ";
+  return symbol + Math.round(val).toLocaleString();
+};
+
+function calc() {
+  const $ = (id) => parseFloat(document.getElementById(id).value) || 0;
+  const $$ = (id) => document.getElementById(id).checked;
+
+  // Monthly cash
+  const basic = $("basic");
+  const housing = $("housing");
+  const transport = $("transport");
+  const monthlyCash = basic + housing + transport;
+  const annualCash = monthlyCash * 12;
+  const bonus = annualCash * ($("bonus_pct") / 100);
+
+  // Government / visa annual
+  const levyAnnual = $("levy") * 12;
+  const iqamaSetup = $("iqama_setup");
+  const depAnnual = $("dependents") * $("dep_levy") * 12;
+
+  // Benefits
+  const medical = $("medical");
+  const school = $("kids") * $("school_per_child");
+  const flights = $("flights");
+  // For 1-year contract: EOSB at termination = ~half month basic (yr 1)
+  // Also include repatriation: return flights are legally required at end of contract
+  const eosb = $$("eosb_toggle") ? basic * 0.5 : 0;
+  const repatFlights = $("reloc_flights"); // mirror of relocation flights — return ticket home
+
+  // Relocation (one-time in this 1-yr scope)
+  const relocOneTime = $("recruit") + $("reloc_flights") + $("shipping")
+                     + $("settling") + $("temp_hotel") + $("visa_stamp");
+
+  // 1-year total (everything hits in year 1)
+  const yearTotal = annualCash + bonus + levyAnnual + iqamaSetup + depAnnual
+                  + medical + school + flights + eosb + repatFlights + relocOneTime;
+
+  const monthlyEquiv = yearTotal / 12;
+  const dayRateEquiv = yearTotal / 220; // ~220 working days/yr
+
+  // Update headline stats
+  document.getElementById("year1-total").textContent = fmt(yearTotal);
+  document.getElementById("year1-monthly").textContent = "Single 12-month contract";
+  document.getElementById("steady-total").textContent = fmt(monthlyEquiv);
+  document.getElementById("three-year").textContent = fmt(dayRateEquiv) + "/day";
+
+  // Breakdown table
+  const breakdownData = [
+    { section: "Cash compensation", items: [
+      ["Basic salary (annual)", basic * 12],
+      ["Housing allowance (annual)", housing * 12],
+      ["Transport allowance (annual)", transport * 12],
+      ["Annual bonus", bonus],
+    ]},
+    { section: "Government & visa", items: [
+      ["Work permit / expat levy", levyAnnual],
+      ["Iqama setup", iqamaSetup],
+      ["Dependent levies", depAnnual],
+    ]},
+    { section: "Benefits", items: [
+      ["Medical insurance", medical],
+      ["Schooling", school],
+      ["Annual home flights (in-year)", flights],
+      ["EOSB payout at end of contract", eosb],
+      ["Repatriation flights (end of contract)", repatFlights],
+    ]},
+    { section: "Relocation (one-time)", items: [
+      ["Recruitment fee", $("recruit")],
+      ["Inbound relocation flights", $("reloc_flights")],
+      ["Shipping", $("shipping")],
+      ["Settling-in allowance", $("settling")],
+      ["Temp housing", $("temp_hotel")],
+      ["Visa stamping", $("visa_stamp")],
+    ]},
+  ];
+
+  let html = "";
+  breakdownData.forEach(group => {
+    html += `<div class="breakdown-row section"><span>${group.section}</span><span></span></div>`;
+    group.items.forEach(([label, amt]) => {
+      const pct = (amt / yearTotal * 100).toFixed(1);
+      html += `<div class="breakdown-row"><span>${label}</span><span><span class="pct">${pct}%</span> <span class="amt">${fmt(amt)}</span></span></div>`;
+    });
+  });
+  html += `<div class="breakdown-row total"><span>12-Month Total</span><span class="amt">${fmt(yearTotal)}</span></div>`;
+  document.getElementById("breakdown").innerHTML = html;
+}
+
+// Wire up
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", calc));
+document.getElementById("btn-sar").addEventListener("click", () => {
+  displayUSD = false;
+  document.getElementById("btn-sar").classList.add("active");
+  document.getElementById("btn-usd").classList.remove("active");
+  calc();
+});
+document.getElementById("btn-usd").addEventListener("click", () => {
+  displayUSD = true;
+  document.getElementById("btn-usd").classList.add("active");
+  document.getElementById("btn-sar").classList.remove("active");
+  calc();
+});
+
+calc();
+</script>
+
+
+</body></html>
